@@ -1,7 +1,7 @@
 class Sysl < Formula
   desc "Ref-counted systems language that compiles through LLVM"
   homepage "https://sysl.sh/"
-  version "0.17.0"
+  version "0.18.0"
   license "ISC"
 
   # The self-hosted compiler: written in sysl and built by itself, from
@@ -13,7 +13,7 @@ class Sysl < Formula
   depends_on :macos
 
   url "https://github.com/sysl-lang/sysl/releases/download/v#{version}/sysl-#{version}-darwin-arm64.tar.gz"
-  sha256 "80d51a4cc6378d7442a09867395bf592c625a848f93db86948dc18a536c7d9ed"
+  sha256 "c7e40ff2babbf8d3ec07a428649c133e6a45f942f87fa8ff437189a5dd85c6ca"
 
   # Runtime dependencies. sysl emits textual LLVM IR and shells out from there:
   # clang assembles and links it, and llvm-ar builds archives (Apple's
@@ -21,8 +21,13 @@ class Sysl < Formula
   # installed C library declares it -- requires { pkg_config { sdl3 = "..." } }
   # -- and the compiler asks pkg-config where it is, and macOS ships no
   # pkg-config. `sysl doc` is built into the compiler, so there is no separate
-  # sysl-doc binary and no libuv.
+  # sysl-doc binary and no libuv. `--target wasm32-wasi` links with wasm-ld
+  # (lld) against wasi-libc and wasi-runtimes' compiler-rt, which Homebrew's
+  # LLVM is configured to find, so that target needs no setup.
   depends_on "llvm"
+  depends_on "lld"
+  depends_on "wasi-libc"
+  depends_on "wasi-runtimes"
   depends_on "pkgconf"
 
   def install

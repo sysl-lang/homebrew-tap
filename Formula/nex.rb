@@ -1,7 +1,7 @@
 class Nex < Formula
   desc "Array-first numerical language with Fortran's semantics, compiled through MLIR"
   homepage "https://github.com/sysl-lang/nex"
-  version "0.0.3"
+  version "0.0.4"
   license "ISC"
 
   # nex is written in sysl and its release tarball is built on the author's machine by
@@ -11,7 +11,7 @@ class Nex < Formula
   depends_on :macos
 
   url "https://github.com/sysl-lang/nex/releases/download/v#{version}/nex-#{version}-darwin-arm64.tar.gz"
-  sha256 "7cbc5b3d83299173eeef3de6672e676d04ab8eec9f306a1dc94c3297555d0d2a"
+  sha256 "9b929a1fce97f623d86d9a56ede69dbe076d100810d1c2a4ec8404d89bfb74ad"
 
   # Compiling a program runs LLVM's mlir-opt, mlir-translate and clang, and a program with a
   # `parallel` construct links LLVM's libomp. nex finds them in Homebrew's opt/llvm. The interpreter

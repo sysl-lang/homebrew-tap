@@ -52,8 +52,8 @@ class Sysl < Formula
     assert_match "module: sysl.text", (testpath/"api/sysl-text.md").read
 
     (testpath/"hello.sysl").write <<~SYSL
-      print("Hello, sysl!")
-      print(6 * 7)
+      println("Hello, sysl!")
+      println(6 * 7)
     SYSL
 
     # Drives the whole toolchain: the installed library, the standard-module

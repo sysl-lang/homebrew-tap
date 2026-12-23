@@ -1,19 +1,19 @@
 class Sysl < Formula
   desc "Ref-counted systems language that compiles through LLVM"
   homepage "https://sysl.sh/"
-  version "0.22.0"
+  version "0.23.0"
   license "ISC"
 
   # The self-hosted compiler: written in sysl and built by itself, from
-  # sysl-lang/sysl. macOS arm64 only for now -- the tarball is built on the
-  # author's machine by the compiler's own release script (a three-stage build
-  # whose second and third stages must emit identical text), and there is no
-  # Linux build of it yet.
+  # sysl-lang/sysl. This formula installs on macOS arm64 only -- the tarball is
+  # built on the author's machine by the compiler's own release script (a
+  # three-stage build whose second and third stages must emit identical text).
+  # The Linux arm64 tarball is on the GitHub release and is not installed here.
   depends_on arch: :arm64
   depends_on :macos
 
   url "https://github.com/sysl-lang/sysl/releases/download/v#{version}/sysl-#{version}-darwin-arm64.tar.gz"
-  sha256 "71a369a989c3bef06ece5540ec82598242182f35b0fb0dd13134294961e5d948"
+  sha256 "0f0b299234a3d09d7aa271a41d1fb87644c025b70dda6332194796b4038d7eb8"
 
   # Runtime dependencies. sysl emits textual LLVM IR and shells out from there:
   # clang assembles and links it, and llvm-ar builds archives (Apple's

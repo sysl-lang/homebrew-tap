@@ -31,6 +31,18 @@ brew install sysl-lang/tap/nex
 It also takes `llvm` as a runtime dependency, for `mlir-opt`, `mlir-translate`, `clang` and `libomp`.
 `nex run --interp` needs none of them. Apple silicon only for now.
 
+## juicer
+
+[juicer](https://juicer.build/) is a static site generator: Markdown, templates and themes in, a finished
+site out.
+
+```
+brew install sysl-lang/tap/juicer
+```
+
+For macOS on Apple silicon and Linux on arm64. It used to be in `edadma/tap`; if you have it from there, run
+`brew uninstall juicer` first.
+
 ## Moving from the old tap
 
 sysl used to live in `edadma/homebrew-tap`, before the project moved to the `sysl-lang`
